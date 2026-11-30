@@ -133,5 +133,5 @@ class TestsFlextQualityCli:
     @staticmethod
     @c.Tests.MARK.parametrize("bad_args", [["unknown"], ["not-a-command"], ["xyz"]])
     def test_main_unknown_command_exits_nonzero(bad_args: list[str]) -> None:
-        """Test main unknown command exits nonzero."""
-        tm.that(main(bad_args), eq=1)
+        """Test main unknown command exits with the usage code."""
+        tm.that(main(bad_args), eq=c.Cli.EXIT_CODE_USAGE)
