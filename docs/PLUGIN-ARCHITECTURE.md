@@ -53,8 +53,7 @@ Run from the active workspace root. The dispatcher owns tool selection:
 
 ```bash
 make mod
-make fix
-make fmt
+make lints
 make check
 ```
 
@@ -144,7 +143,7 @@ the workspace-root Make contract above.
 ┌─────────────────────────────────────────────────────────────┐
 │                Workspace root Make dispatcher                │
 ├─────────────────────────────────────────────────────────────┤
-│  make mod    make fix    make fmt    make check               │
+│  make mod    make lints    make check    make tests               │
 └─────────────────────────────────────────────────────────────┘
                               │
                               ▼
