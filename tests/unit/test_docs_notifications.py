@@ -333,7 +333,8 @@ class TestsFlextQualityDocumentationNotifierDelivery:
         tm.ok(result.value)
 
     @staticmethod
-    def test_run_execute_processes_audit_data_file(tmp_path: Path,
+    def test_run_execute_processes_audit_data_file(
+        tmp_path: Path,
         alerting_policy_file: Path,
     ) -> None:
         """``Run.execute()`` reads a real audit-data JSON file and notifies."""
@@ -364,7 +365,8 @@ class TestsFlextQualityDocumentationNotifierDelivery:
         tm.ok(result.failure)
 
     @staticmethod
-    def test_run_execute_processes_weekly_report_file(tmp_path: Path,
+    def test_run_execute_processes_weekly_report_file(
+        tmp_path: Path,
         alerting_policy_file: Path,
     ) -> None:
         """``Run.execute()`` reads a real weekly-report JSON file and notifies."""
@@ -378,7 +380,8 @@ class TestsFlextQualityDocumentationNotifierDelivery:
         tm.ok(result.success)
 
     @staticmethod
-    def test_run_execute_processes_monthly_report_file(tmp_path: Path,
+    def test_run_execute_processes_monthly_report_file(
+        tmp_path: Path,
         alerting_policy_file: Path,
     ) -> None:
         """``Run.execute()`` reads a real monthly-report JSON file and notifies."""
