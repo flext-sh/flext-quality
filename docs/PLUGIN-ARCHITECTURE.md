@@ -55,6 +55,7 @@ Run from the active workspace root. The dispatcher owns tool selection:
 make mod
 make lints
 make check
+make tests
 ```
 
 See [Make commands](guides/make-commands.md) for the complete lifecycle.
@@ -143,7 +144,7 @@ the workspace-root Make contract above.
 ┌─────────────────────────────────────────────────────────────┐
 │                Workspace root Make dispatcher                │
 ├─────────────────────────────────────────────────────────────┤
-│  make mod    make lints    make check    make tests               │
+│  make mod    make lints    make check    make tests         │
 └─────────────────────────────────────────────────────────────┘
                               │
                               ▼
