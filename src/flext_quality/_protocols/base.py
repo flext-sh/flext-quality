@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Source-derived structural model contracts.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from flext_web import FlextWebProtocols
@@ -254,6 +254,210 @@ class FlextQualityProtocolsBase:
         @property
         def content_analysis(self) -> FlextQualityProtocolsBase.ContentAnalysisConfig:
             """Settings controlling how document content is analyzed."""
+            ...
+
+    @runtime_checkable
+    class Policy(FlextWebProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+    @runtime_checkable
+    class NotificationChannel(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def enabled(self) -> bool:
+            """Whether the channel delivers."""
+            ...
+
+    @runtime_checkable
+    class NotificationThreshold(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def enabled(self) -> bool:
+            """Whether the alert fires."""
+            ...
+
+        @property
+        def threshold(self) -> int:
+            """Count that triggers the alert."""
+            ...
+
+    @runtime_checkable
+    class NotificationToggle(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def enabled(self) -> bool:
+            """Whether the alert fires."""
+            ...
+
+    @runtime_checkable
+    class NotificationChannels(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def console(self) -> FlextQualityProtocolsBase.NotificationChannel:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def email(self) -> FlextQualityProtocolsBase.NotificationChannel:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def slack(self) -> FlextQualityProtocolsBase.NotificationChannel:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def webhook(self) -> FlextQualityProtocolsBase.NotificationChannel:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class NotificationAlerts(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def critical_issues(self) -> FlextQualityProtocolsBase.NotificationThreshold:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def quality_drop(self) -> FlextQualityProtocolsBase.NotificationThreshold:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def broken_links(self) -> FlextQualityProtocolsBase.NotificationThreshold:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def weekly_report(self) -> FlextQualityProtocolsBase.NotificationToggle:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def monthly_report(self) -> FlextQualityProtocolsBase.NotificationToggle:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class NotificationEmail(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def smtp_server(self) -> str:
+            """SMTP relay host."""
+            ...
+
+        @property
+        def smtp_port(self) -> int:
+            """SMTP relay port."""
+            ...
+
+        @property
+        def username(self) -> str:
+            """SMTP login name."""
+            ...
+
+        @property
+        def password(self) -> str | None:
+            """SMTP password; absent until set."""
+            ...
+
+        @property
+        def from_address(self) -> str:
+            """Sender address."""
+            ...
+
+        @property
+        def to_addresses(self) -> Sequence[str]:
+            """Recipient addresses."""
+            ...
+
+    @runtime_checkable
+    class NotificationSlack(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def webhook_url(self) -> str:
+            """Slack incoming-webhook URL."""
+            ...
+
+        @property
+        def channel(self) -> str:
+            """Slack channel name."""
+            ...
+
+        @property
+        def username(self) -> str:
+            """Bot display name."""
+            ...
+
+    @runtime_checkable
+    class NotificationWebhook(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def url(self) -> str:
+            """Webhook URL."""
+            ...
+
+        @property
+        def headers(self) -> Mapping[str, str]:
+            """Extra request headers."""
+            ...
+
+        @property
+        def timeout(self) -> int:
+            """Request timeout in seconds."""
+            ...
+
+    @runtime_checkable
+    class Notifications(Policy, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def enabled(self) -> bool:
+            """Whether any notification is sent."""
+            ...
+
+        @property
+        def channels(self) -> FlextQualityProtocolsBase.NotificationChannels:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def alerts(self) -> FlextQualityProtocolsBase.NotificationAlerts:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def email(self) -> FlextQualityProtocolsBase.NotificationEmail:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def slack(self) -> FlextQualityProtocolsBase.NotificationSlack:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def webhook(self) -> FlextQualityProtocolsBase.NotificationWebhook:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class QualityConfigNamespace(FlextWebProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def notifications(self) -> FlextQualityProtocolsBase.Notifications:
+            """Documentation-quality notification policy."""
             ...
 
 
