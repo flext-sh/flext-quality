@@ -1,6 +1,7 @@
 # FLEXT Quality Examples
 
 <!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+<!-- Revision 2026-12-09.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: separate Python and YAML fences; preserve example content. -->
 
 <!-- TOC START -->
 
@@ -133,7 +134,7 @@ print(
 
 ### FLEXT Ecosystem Integration
 
-````python
+```python
 from __future__ import annotations
 
 from collections.abc import (
@@ -173,7 +174,7 @@ def analyze_with_monitoring(project_path: str):
     else:
         u.Cli.info(f"Analysis failed: {result.error}")
         return None
-
+```
 
 ### CI/CD Quality Gate
 
@@ -209,7 +210,7 @@ jobs:
         with:
           name: quality-report
           path: quality-report.json
-````
+```
 
 ## Example Structure
 
