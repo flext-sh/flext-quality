@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from flext_quality.integrations import FlextQualityCodeExecutionBridge
-from tests import tm
+from tests import c, tm
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,15 +23,29 @@ class TestsFlextQualityCodeExecutionBridge:
     """Contract tests for the code execution command-building bridge."""
 
     @staticmethod
-    def test_build_basedpyright_command_resolves_target_path(
+    @c.Tests.MARK.parametrize("target_name", ("quality target", "quality target.py"))
+    def test_build_typecheck_command_preserves_pyrefly_json_contract(
         tmp_path: Path,
+        target_name: str,
     ) -> None:
-        """The basedpyright command resolves the target path and emits JSON output."""
+        """The Pyrefly command preserves the target and JSON diagnostic contract."""
+        target_path = tmp_path / target_name
         bridge = FlextQualityCodeExecutionBridge()
-        result = bridge.build_basedpyright_command(tmp_path)
+        result = bridge.build_typecheck_command(target_path)
         tm.ok(result.success)
-        tm.that(result.value[0], eq="basedpyright")
-        tm.that(result.value, has=str(tmp_path.resolve()))
+        tm.that(
+            result.value,
+            eq=[
+                "pyrefly",
+                "check",
+                str(target_path.resolve()),
+                "--output-format",
+                "json",
+                "--min-severity",
+                "warn",
+                "--summary=none",
+            ],
+        )
 
     @staticmethod
     def test_build_python_command_fails_for_missing_script(
@@ -115,18 +129,20 @@ class TestsFlextQualityCodeExecutionBridge:
         tm.that(result.error or "", has="Unknown runtime")
 
     @staticmethod
+    @c.Tests.MARK.parametrize("runtime", ("python", "typescript", "ruff", "pyrefly"))
     def test_create_execution_request_succeeds_for_known_runtime(
         tmp_path: Path,
+        runtime: str,
     ) -> None:
         """A supported runtime yields a fully populated execution request."""
         bridge = FlextQualityCodeExecutionBridge(timeout_ms=5000)
         result = bridge.create_execution_request(
             tmp_path / "x.py",
-            "python",
+            runtime,
             args=["--fast"],
         )
         tm.ok(result.success)
-        tm.that(result.value.runtime, eq="python")
+        tm.that(result.value.runtime, eq=runtime)
         tm.that(result.value.timeout_ms, eq=5000)
         tm.that(list(result.value.args), eq=["--fast"])
 
@@ -141,6 +157,7 @@ class TestsFlextQualityCodeExecutionBridge:
         tm.that(result.value.get("working_dir"), eq=str(tmp_path))
         tm.that(result.value.get("available"), eq=True)
         tm.that(result.value.get("supported_runtimes"), has="ruff")
+        tm.that(result.value.get("supported_runtimes"), has="pyrefly")
 
     @staticmethod
     def test_health_check_defaults_working_dir_to_cwd() -> None:

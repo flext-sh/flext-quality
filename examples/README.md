@@ -1,5 +1,8 @@
 # FLEXT Quality Examples
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+<!-- Revision 2026-12-09.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: separate Python and YAML fences; preserve example content. -->
+
 <!-- TOC START -->
 
 - [Overview](#overview)
@@ -131,7 +134,7 @@ print(
 
 ### FLEXT Ecosystem Integration
 
-````python
+```python
 from __future__ import annotations
 
 from collections.abc import (
@@ -171,7 +174,7 @@ def analyze_with_monitoring(project_path: str):
     else:
         u.Cli.info(f"Analysis failed: {result.error}")
         return None
-
+```
 
 ### CI/CD Quality Gate
 
@@ -207,7 +210,7 @@ jobs:
         with:
           name: quality-report
           path: quality-report.json
-````
+```
 
 ## Example Structure
 
@@ -304,7 +307,8 @@ docker-compose exec quality-analysis cat /app/reports/analysis_results.json
 
 ### Code Quality
 
-- **Type Safety**: Comprehensive type hints and MyPy validation
+- **Type Safety**: Comprehensive type hints; use Pyrefly through workspace-root
+  `make check` for project validation.
 - **Error Handling**: Consistent r patterns throughout
 - **Documentation**: Enterprise-grade docstrings and code comments
 - **Testing**: Unit tests and integration test examples

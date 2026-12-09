@@ -1,5 +1,8 @@
 # Triagem SonarCloud — flext-sh/flext-quality
 
+<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>;
+Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Resumo](#resumo)
@@ -1015,7 +1018,7 @@ padrão.
 
 **Local**: `src/flext_quality/rules/validators.py:17` · **Effort**: 2min
 
-> Rename this field "Base" to match the regular expression ^[\_a-z][_a-z0-9]\*$.
+> Rename this field "Base" to match the regular expression `^[_a-z][_a-z0-9]*$`.
 
 ```text
        13

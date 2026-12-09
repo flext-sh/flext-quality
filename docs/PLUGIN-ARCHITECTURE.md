@@ -1,5 +1,7 @@
 # FLEXT Quality Plugin Architecture Plan
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Current State](#current-state)
@@ -20,7 +22,8 @@
 flext-quality already integrates:
 
 - **Ruff** - Fast Python linter (via subprocess)
-- **Mypy** - Static type checker (via library API)
+- **Pyrefly** - Type-check command construction through the bridge; execute project
+  validation through workspace-root `make check`.
 - **Vulture** - Dead code detection (via library import)
 - **Bandit** - Security scanner (via library API)
 - **Radon** - Complexity metrics (via library import)
@@ -53,9 +56,9 @@ Run from the active workspace root. The dispatcher owns tool selection:
 
 ```bash
 make mod
-make fix
-make fmt
+make lints
 make check
+make tests
 ```
 
 See [Make commands](guides/make-commands.md) for the complete lifecycle.
@@ -144,7 +147,7 @@ the workspace-root Make contract above.
 ┌─────────────────────────────────────────────────────────────┐
 │                Workspace root Make dispatcher                │
 ├─────────────────────────────────────────────────────────────┤
-│  make mod    make fix    make fmt    make check               │
+│  make mod    make lints    make check    make tests         │
 └─────────────────────────────────────────────────────────────┘
                               │
                               ▼
