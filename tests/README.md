@@ -1,5 +1,7 @@
 # FLEXT Quality Test Suite
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Test Architecture](#test-architecture)
@@ -71,7 +73,8 @@ Isolated component testing with comprehensive mocking:
 Component interaction testing with real dependencies:
 
 - **Database Integration**: Repository and persistence layer testing
-- **External Tool Integration**: Ruff, MyPy, Bandit integration validation
+- **External Tool Integration**: Ruff, Pyrefly and Bandit command-contract validation.
+  The bridge tests inspect argv; checker execution belongs to native `make check`.
 - **Service Layer Integration**: Application service workflow testing
 - **API Integration**: REST API endpoint and response validation
 

@@ -1,5 +1,7 @@
 # FLEXT Quality Quick Start Guide
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Table of Contents](#table-of-contents)
@@ -67,6 +69,11 @@
 **Version**: 0.12.0-dev | **Status**: Accessibility Improvements Needed · 1.0.0 Current
 | **Updated**: 2026-04-14
 
+Type-checking update (2026-12-09): current validation uses workspace-root `make check`
+and Pyrefly with the generated `[tool.pyrefly]` configuration. The dated transformation
+status, proposed APIs, roadmap and estimates below remain historical context; they do
+not establish current gate results.
+
 ---
 
 ## Current Status Notice
@@ -93,7 +100,7 @@ requiring resolution.
 
 - **Python 3.13+** with type annotation support
 - **FLEXT ecosystem** dependencies (flext-core, flext-cli, etc.)
-- **Modern quality tools**: Ruff, MyPy, Bandit (managed via project)
+- **Modern quality tools**: Ruff, Pyrefly, Bandit (managed via project)
 - **Poetry** for dependency management
 
 ## Current Setup (Development/Transformation)
@@ -115,12 +122,17 @@ make setup
 
 ### **Step 2: Verify Current State**
 
+Use `make check` for current type validation. The other diagnostic commands and expected
+import failures in this block are historical references from the 2026-04-14 snapshot,
+not current execution instructions. Run current validation from the active workspace
+root through the documented Make lifecycle.
+
 ```bash
 # Check import status (currently blocked by model compatibility)
 python -c "from flext_quality import CodeAnalyzer" # AttributeError expected
 
-# Type checking blocked by import failures
-mypy src/flext_quality/ --strict # Cannot run until imports work
+# Current native validation, including the configured Pyrefly gate
+make check
 
 # Test execution blocked by import issues
 pytest tests/ -v # AttributeError expected
@@ -278,6 +290,11 @@ quality_service = FlextQualityAuthenticatedService(
 ---
 
 ## Enterprise Features (Post-Transformation)
+
+The following workspace, tool-stack and configuration proposals preserve the original
+2025/2026 design. Their MyPy/PyRight names, plugin features and planned TOML keys are
+historical; they do not configure the current Pyrefly checker. Its configuration is
+projected from the Infra owner into `[tool.pyrefly]` and validated through `make check`.
 
 ### **Workspace Integration** (Research-Based 2025 Patterns)
 

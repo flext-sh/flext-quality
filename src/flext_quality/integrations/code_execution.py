@@ -12,6 +12,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 from typing import final
+from warnings import deprecated, warn
 
 from flext_quality import c, e, m, p, r, t
 
@@ -44,18 +45,21 @@ class FlextQualityCodeExecutionBridge:
         self._working_dir = working_dir or Path.cwd()
 
     @staticmethod
+    @deprecated(
+        "compat: build_basedpyright_command -> build_typecheck_command; "
+        "fix: call build_typecheck_command",
+    )
     def build_basedpyright_command(target_path: Path) -> p.Result[Sequence[str]]:
-        """Build command for basedpyright type checker.
+        """Delegate to Pyrefly during the one-week migration window.
 
         Args:
-            target_path: Path checked by basedpyright.
+            target_path: Path checked by Pyrefly.
 
         Returns:
             The resulting ``p.Result[Sequence[str]]``.
 
         """
-        cmd = ["basedpyright", "--outputjson", str(target_path.resolve())]
-        return r[Sequence[str]].ok(cmd)
+        return FlextQualityCodeExecutionBridge.build_typecheck_command(target_path)
 
     @staticmethod
     def build_python_command(
@@ -108,6 +112,29 @@ class FlextQualityCodeExecutionBridge:
         return r[Sequence[str]].ok(cmd)
 
     @staticmethod
+    def build_typecheck_command(target_path: Path) -> p.Result[Sequence[str]]:
+        """Build the Pyrefly JSON command for the selected target.
+
+        Args:
+            target_path: File or directory checked by Pyrefly.
+
+        Returns:
+            The resulting ``p.Result[Sequence[str]]``.
+
+        """
+        cmd = [
+            "pyrefly",
+            "check",
+            str(target_path.resolve()),
+            "--output-format",
+            "json",
+            "--min-severity",
+            "warn",
+            "--summary=none",
+        ]
+        return r[Sequence[str]].ok(cmd)
+
+    @staticmethod
     def build_typescript_command(
         script_path: Path,
         *,
@@ -146,14 +173,21 @@ class FlextQualityCodeExecutionBridge:
         Args:
             script_path: Path of the script to execute.
             runtime: Runtime identifier (``python``, ``typescript``, ``ruff``,
-                or ``basedpyright``).
+                or ``pyrefly``).
             args: Optional arguments appended to the request.
 
         Returns:
             The resulting ``p.Result[p.Quality.ExecutionRequest]``.
 
         """
-        if runtime not in {"python", "typescript", "ruff", "basedpyright"}:
+        if runtime == "basedpyright":
+            warn(
+                "compat: basedpyright -> pyrefly; fix: use runtime='pyrefly'",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            runtime = "pyrefly"
+        if runtime not in {"python", "typescript", "ruff", "pyrefly"}:
             return r[p.Quality.ExecutionRequest].fail(f"Unknown runtime: {runtime}")
         return r[p.Quality.ExecutionRequest].ok(
             m.Quality.ExecutionRequest(
@@ -179,7 +213,7 @@ class FlextQualityCodeExecutionBridge:
             "available": True,
             "working_dir": str(self._working_dir),
             "timeout_ms": self._timeout_ms,
-            "supported_runtimes": ["python", "typescript", "ruff", "basedpyright"],
+            "supported_runtimes": ["python", "typescript", "ruff", "pyrefly"],
         })
 
 

@@ -63,7 +63,7 @@ class FlextQualityCli(s[bool]):
             """
             bridge = FlextQualityCodeExecutionBridge()
             cmds: MutableSequence[Sequence[str]] = []
-            for build in (bridge.build_ruff_command, bridge.build_basedpyright_command):
+            for build in (bridge.build_ruff_command, bridge.build_typecheck_command):
                 sub = build(self.target_path)
                 if sub.failure:
                     return r[MutableSequence[Sequence[str]]].fail(sub.error)
