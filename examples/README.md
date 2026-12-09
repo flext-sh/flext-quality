@@ -1,5 +1,7 @@
 # FLEXT Quality Examples
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Overview](#overview)
@@ -304,7 +306,8 @@ docker-compose exec quality-analysis cat /app/reports/analysis_results.json
 
 ### Code Quality
 
-- **Type Safety**: Comprehensive type hints and MyPy validation
+- **Type Safety**: Comprehensive type hints; use Pyrefly through workspace-root
+  `make check` for project validation.
 - **Error Handling**: Consistent r patterns throughout
 - **Documentation**: Enterprise-grade docstrings and code comments
 - **Testing**: Unit tests and integration test examples

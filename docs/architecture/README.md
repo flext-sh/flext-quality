@@ -1,5 +1,7 @@
 # FLEXT Quality Architecture Documentation
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Table of Contents](#table-of-contents)
@@ -149,7 +151,7 @@ System_Ext(flext_web, "FLEXT Web", "Web application framework")
 System_Ext(flext_observability, "FLEXT Observability", "Monitoring and metrics collection")
 
 System_Ext(ruff, "Ruff", "Fast Python linter and formatter")
-System_Ext(mypy, "MyPy", "Static type checker")
+System_Ext(pyrefly, "Pyrefly", "Static type checker")
 System_Ext(bandit, "Bandit", "Security vulnerability scanner")
 System_Ext(pytest, "PyTest", "Testing framework with coverage")
 
@@ -163,7 +165,7 @@ Rel(flext_quality, flext_web, "Integrates with web dashboard")
 Rel(flext_quality, flext_observability, "Uses for metrics collection")
 
 Rel(flext_quality, ruff, "Uses for linting analysis")
-Rel(flext_quality, mypy, "Uses for type checking")
+Rel(flext_quality, pyrefly, "Builds type-check commands")
 Rel(flext_quality, bandit, "Uses for security scanning")
 Rel(flext_quality, pytest, "Integrates with test coverage")
 
@@ -210,6 +212,10 @@ Rel(flext_quality, pytest, "Integrates with test coverage")
 | ------- | -------------------- | -------- | ---------- |
 | ADR-009 | MyPy for Type Safety | Accepted | 2026-04-14 |
 
+This row preserves the historical decision and its recorded status/date. Current
+static type checking follows the parent workspace Pyrefly policy through `make check`;
+the old ADR entry does not select a second checker.
+
 ## 📋 Quality Attributes & Architectural Characteristics
 
 ### Functional Requirements
@@ -235,8 +241,9 @@ Rel(flext_quality, pytest, "Integrates with test coverage")
 
 - **Python 3.13+**: Exclusive support for latest Python features
 - **FLEXT Ecosystem**: Native integration with FLEXT foundation libraries
-- **External Tools**: Optional dependencies (ruff, mypy, bandit) with graceful
-  degradation
+- **External Tools**: Ruff and Pyrefly use the required native Make gates.
+  The earlier optional-tool proposal (ruff, mypy, bandit) with graceful degradation
+  remains part of the dated architecture snapshot.
 - **Enterprise Focus**: Designed for large-scale enterprise Python projects
 
 ## 🔧 Development & Deployment
@@ -246,7 +253,7 @@ Rel(flext_quality, pytest, "Integrates with test coverage")
 - **Python 3.13+** with full type annotation support
 - **Poetry** for dependency management and virtual environments
 - **Ruff** for code formatting and linting
-- **MyPy** for static type checking
+- **Pyrefly** for static type checking through workspace-root `make check`
 - **Pytest** for comprehensive test suite
 
 ### Build & Deployment
@@ -258,7 +265,9 @@ Rel(flext_quality, pytest, "Integrates with test coverage")
 
 ### Quality Gates
 
-- **Type Safety**: MyPy strict mode compliance (currently blocked by model issues)
+- **Type Safety**: Pyrefly through `make check`, using the project configuration.
+  The 2026-04-14 snapshot recorded MyPy strict-mode validation blocked by model issues;
+  that historical result does not establish the current Pyrefly gate result.
 - **Test Coverage**: 90% minimum coverage requirement
 - **Security**: Bandit security scanning with zero critical vulnerabilities
 - **Code Quality**: Ruff linting with zero violations
