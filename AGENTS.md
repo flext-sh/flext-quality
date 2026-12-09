@@ -1,5 +1,7 @@
 # AGENTS.md — flext-quality
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Parent workspace law** lives in [`../AGENTS.md`](../AGENTS.md) — read it first.
 > Universal engineering core: `~/.agents/UNIVERSAL_CORE.md`. Composition: global
 > skills + parent/root `AGENTS.md` + this scope delta. Do not re-embed universal law.
@@ -42,8 +44,21 @@ src/flext_quality/
 ## Conventions (specific to this package)
 
 - MCP tools and hook execution are first-class orchestration paths.
-- CLI `Check` / `Validate` assemble Ruff, basedpyright, Bandit, pytest, and coverage
+- CLI `Check` / `Validate` assemble Ruff, Pyrefly, Bandit, pytest, and coverage
   commands.
+- `FlextQualityCodeExecutionBridge.build_typecheck_command` owns type-check command
+  construction. It returns Pyrefly argv for the resolved target, requests JSON and
+  warning-or-higher diagnostics, and suppresses the progress summary. `Check` and
+  `Validate` build command sequences; they do not execute checker subprocesses.
+- The checker output follows Pyrefly's native `errors` JSON array. External consumers
+  of BasedPyright's `generalDiagnostics` must migrate their parser to that contract.
+- `build_basedpyright_command` and the `basedpyright` runtime label are deprecated
+  entry points that warn and delegate to Pyrefly. The runtime alias preserves
+  arguments verbatim; consumers must migrate checker-specific flags to Pyrefly.
+  All maintained callers use
+  `build_typecheck_command` and `pyrefly`. Remove both deprecated entry points no
+  later than one week after this change is integrated, under the parent signature
+  migration policy; this deadline does not remove them automatically.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
 - Codemod governance (ast-grep + make mod): ADR-014.
 

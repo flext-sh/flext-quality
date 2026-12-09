@@ -718,7 +718,7 @@ class FlextQualityModelsPart02(FlextQualityModelsPart01):
             runtime: str = _WebModels.Field(
                 description=(
                     "Runtime used to execute the script (e.g. python, typescript, "
-                    "ruff, basedpyright)."
+                    "ruff, pyrefly)."
                 ),
             )
             args: Sequence[str] = _WebModels.Field(

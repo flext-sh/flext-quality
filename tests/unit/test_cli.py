@@ -50,7 +50,7 @@ class TestsFlextQualityCli:
         commands = result.unwrap()
         tm.that(len(commands), eq=2)
         tm.that(commands[0], has="ruff")
-        tm.that(commands[1], has="basedpyright")
+        tm.that(commands[1], has="pyrefly")
 
     @staticmethod
     def test_check_commands_reference_target_path(tmp_path: Path) -> None:
