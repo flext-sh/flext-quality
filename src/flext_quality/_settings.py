@@ -12,13 +12,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated
 
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, m, SettingsConfigDict
 
 
 class FlextQualitySettings(FlextSettings):
     """Runtime configuration for flext-quality; fields under ``settings.Quality.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_QUALITY_",
         env_nested_delimiter="__",
         extra="ignore",
