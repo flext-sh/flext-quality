@@ -1,5 +1,7 @@
 # C4 Model - FLEXT Quality Architecture
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Scope: Pyrefly operational references. -->
+
 <!-- TOC START -->
 
 - [Table of Contents](#table-of-contents)
@@ -168,7 +170,8 @@ Domain Layer ← Application Layer ← Infrastructure Layer ← Presentation Lay
 ### Analysis Backends
 
 - **AST Backend**: Native Python AST analysis
-- **External Backends**: Ruff, MyPy, Bandit, Pytest integration
+- **External Backends**: Ruff, Pyrefly, Bandit and Pytest command construction;
+  use workspace-root `make check` for the native type gate.
 - **Custom Backends**: Extensible plugin architecture
 
 ## 🚀 Evolution & Scaling
