@@ -589,14 +589,12 @@ class FlextQualityScheduledMaintenance:
         argv = tuple(cmd_parts)
 
         def run_git_command() -> None:
-            result = u.Cli.run_raw(argv, cwd=self.project_root, timeout=timeout)
+            result = u.Cli.run(
+                argv,
+                m.Cli.RunRequest(cwd=self.project_root, timeout=timeout),
+            )
             if result.failure:
                 msg = result.error or f"git {' '.join(argv[1:])} failed"
-                raise RuntimeError(msg)
-            output = result.value
-            if output.outcome.raw_return_code != 0:
-                detail = (output.stderr or output.stdout).strip()
-                msg = detail or f"git exited {output.outcome.raw_return_code}"
                 raise RuntimeError(msg)
 
         return self._run_with_timeout(run_git_command, timeout, description)
