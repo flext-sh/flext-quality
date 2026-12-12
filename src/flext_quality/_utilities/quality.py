@@ -303,7 +303,10 @@ class FlextQualityUtilitiesQuality:
 
         """
         timeout_secs = int(timeout_ms / c.Quality.MS_TO_SECONDS_DIVISOR)
-        cmd_result = u.Cli.run_raw(list(cmd), timeout=timeout_secs)
+        cmd_result = u.Cli.run(
+            list(cmd),
+            m.Cli.RunRequest(timeout=timeout_secs, check=False),
+        )
         if cmd_result.failure:
             return r[str].fail(str(cmd_result.error))
         out = cmd_result.value
