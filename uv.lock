@@ -679,7 +679,7 @@ dependencies = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#3d3a47d384a734b5efc86d196b8365dc90aa6b8a" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#59178385266baf95a8f1a24d4ffd4d93080d960f" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -702,7 +702,7 @@ dependencies = [
 [[package]]
 name = "flext-core"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#e4a02ee8f5c28793ef2e1610129b621a4c3d4318" }
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#cb66ff06d6e350881f5776423788f57fb85196da" }
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
@@ -717,7 +717,7 @@ dependencies = [
 [[package]]
 name = "flext-infra"
 version = "0.12.3"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#6c493be697c2fdf0207ed32baf9d92d3dae12cb0" }
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#613b61397cac7aac36e5f03e373b9694d05eb849" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
