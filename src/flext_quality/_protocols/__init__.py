@@ -22,27 +22,17 @@ if TYPE_CHECKING:
     from flext_quality._protocols.quality import FlextQualityProtocolsQuality
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextQualityProtocolsBase": ".base",
+    "FlextQualityProtocolsFlextqualitymodelsPart01": ".flextqualitymodels_part_01",
+    "FlextQualityProtocolsFlextqualitymodelsPart02": ".flextqualitymodels_part_02",
+    "FlextQualityProtocolsQuality": ".quality",
+}
+__all__ = (
     "FlextQualityProtocolsBase",
     "FlextQualityProtocolsFlextqualitymodelsPart01",
     "FlextQualityProtocolsFlextqualitymodelsPart02",
     "FlextQualityProtocolsQuality",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextQualityProtocolsBase": ".base",
-        "FlextQualityProtocolsFlextqualitymodelsPart01": ".flextqualitymodels_part_01",
-        "FlextQualityProtocolsFlextqualitymodelsPart02": ".flextqualitymodels_part_02",
-        "FlextQualityProtocolsQuality": ".quality",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextQualityProtocolsBase",
-        "FlextQualityProtocolsFlextqualitymodelsPart01",
-        "FlextQualityProtocolsFlextqualitymodelsPart02",
-        "FlextQualityProtocolsQuality",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

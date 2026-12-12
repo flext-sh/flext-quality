@@ -18,14 +18,13 @@
   Python Modules, Typing :: Typed
 - Project class: `domain`
 - Keywords: `adapter`, `enterprise`, `flext`, `integration`, `typed`
-- Main facades: `FlextQuality`, `FlextQualityCli`, `FlextQualityConfig`,
-  `FlextQualityConstants`, `FlextQualityModels`, `FlextQualityModelsConfig`,
-  `FlextQualityProtocols`, `FlextQualityServiceBase` (+4 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextQuality`, `FlextQualityCli`, `FlextQualityConfig`,
-  `FlextQualityConstants`, `FlextQualityModels`, `FlextQualityModelsConfig`,
-  `FlextQualityProtocols`, `FlextQualityServiceBase`, `FlextQualitySettings`,
-  `FlextQualityTypes` (+6 more)
+- Main facades: `FlextQualityVersion`, `FlextQualityConfig`, `FlextQualitySettings`,
+  `FlextQuality`, `FlextQualityServiceBase`, `FlextQualityCli`,
+  `FlextQualityModelsConfig`, `FlextQualityConstants` (+4 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextQualityVersion`, `FlextQualityConfig`, `config`,
+  `FlextQualitySettings`, `settings`, `FlextQuality`, `quality`,
+  `FlextQualityServiceBase`, `FlextQualityCli`, `main` (+6 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

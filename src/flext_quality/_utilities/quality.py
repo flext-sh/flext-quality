@@ -84,6 +84,31 @@ class FlextQualityUtilitiesQuality:
         return re.compile(pattern, flags=flags)
 
     @staticmethod
+    def write_timestamped_report(
+        output_dir: Path,
+        report: t.Quality.TimestampedReport,
+        report_content: str,
+        results: t.JsonPayload,
+    ) -> p.Result[str]:
+        """Write one timestamped report and refresh its ``latest`` pointer.
+
+        Returns:
+            The written report path, or the first write failure.
+
+        """
+        stem, extension, latest_filename = report
+        timestamp = u.now().strftime("%Y%m%d_%H%M%S")
+        filepath = output_dir / f"{stem}_{timestamp}.{extension}"
+        report_write = u.Cli.atomic_write_text_file(filepath, report_content)
+        if report_write.failure:
+            return r[str].from_failure(report_write)
+        return u.Cli.json_write(
+            output_dir / latest_filename,
+            results,
+            options=m.Cli.JsonWriteOptions(indent=2),
+        ).map(lambda _: str(filepath))
+
+    @staticmethod
     def escape_pattern(text: str) -> str:
         """Escape literal text for safe regex interpolation.
 
