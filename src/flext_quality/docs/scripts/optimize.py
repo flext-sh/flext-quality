@@ -22,7 +22,6 @@ from typing import Final, override
 from flext_cli import cli
 
 from flext_quality import c, m, p, r, s, t, u
-from flext_quality.docs.scripts import FlextQualityDocumentationReporter
 
 
 class FlextQualityDocumentationOptimizer:
@@ -595,20 +594,12 @@ class FlextQualityDocumentationOptimizer:
             The resulting ``p.Result[str]``.
 
         """
-        output_dir = Path(output_path)
-        timestamp = u.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"optimization_report_{timestamp}.json"
-        report_content = self.generate_report("json")
-        written = FlextQualityDocumentationReporter.write_report_and_latest(
-            output_dir,
-            filename,
-            "latest_optimization.json",
-            report_content,
+        return u.Quality.write_timestamped_report(
+            Path(output_path),
+            ("optimization_report", "json", "latest_optimization.json"),
+            self.generate_report("json"),
             self.results,
         )
-        if written.failure:
-            return r[str].from_failure(written)
-        return r[str].ok(written.value)
 
     class Run(s[bool]):
         """CLI command for FLEXT Quality documentation optimization."""

@@ -26,7 +26,6 @@ from flext_api import FlextApiConstants
 from flext_cli import cli
 
 from flext_quality import c, m, p, r, s, u
-from flext_quality.docs.scripts import FlextQualityDocumentationReporter
 
 
 class FlextQualityDocumentationValidator:
@@ -598,18 +597,12 @@ class FlextQualityDocumentationValidator:
                 The resulting ``p.Result[Path]``.
 
             """
-            output_dir = Path(output_path)
-            timestamp = u.now().strftime("%Y%m%d_%H%M%S")
-            written = FlextQualityDocumentationReporter.write_report_and_latest(
-                output_dir,
-                f"validation_report_{timestamp}.json",
-                "latest_validation.json",
+            return u.Quality.write_timestamped_report(
+                Path(output_path),
+                ("validation_report", "json", "latest_validation.json"),
                 self.generate_report("json"),
                 self.results,
-            )
-            if written.failure:
-                return r[Path].from_failure(written)
-            return r[Path].ok(Path(written.value))
+            ).map(Path)
 
     class ContentValidator:
         """Content validation and quality checking system."""
