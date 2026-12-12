@@ -15,6 +15,8 @@ class FlextQualityTypingsQuality:
     """Quality domain type aliases composed into ``t.Quality``."""
 
     type RuleResult = tuple[bool, str | None]
+    type TimestampedReport = tuple[str, str, str]
+    "Report stem, file extension and ``latest`` pointer filename."
     type GenericItem = t.JsonValue | Mapping[str, t.Primitives | None]
     type DocumentationReportValue = t.JsonMapping
 
