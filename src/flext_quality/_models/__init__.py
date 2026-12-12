@@ -21,24 +21,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextQualityModelsBase": ".base",
+    "FlextQualityModelsPart01": ".flextqualitymodels_part_01",
+    "FlextQualityModelsPart02": ".flextqualitymodels_part_02",
+}
+__all__ = (
     "FlextQualityModelsBase",
     "FlextQualityModelsPart01",
     "FlextQualityModelsPart02",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextQualityModelsBase": ".base",
-        "FlextQualityModelsPart01": ".flextqualitymodels_part_01",
-        "FlextQualityModelsPart02": ".flextqualitymodels_part_02",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextQualityModelsBase",
-        "FlextQualityModelsPart01",
-        "FlextQualityModelsPart02",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

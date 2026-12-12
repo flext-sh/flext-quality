@@ -22,7 +22,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "assert_analysis_results_structure": ".assertions",
+    "assert_dict_structure": ".assertions",
+    "assert_is_dict": ".assertions",
+    "assert_is_list": ".assertions",
+    "assert_issues_structure": ".assertions",
+    "assert_metrics_structure": ".assertions",
+}
+__all__ = (
     "assert_analysis_results_structure",
     "assert_dict_structure",
     "assert_is_dict",
@@ -31,16 +39,4 @@ __all__: tuple[str, ...] = (
     "assert_metrics_structure",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "assert_analysis_results_structure": ".assertions",
-        "assert_dict_structure": ".assertions",
-        "assert_is_dict": ".assertions",
-        "assert_is_list": ".assertions",
-        "assert_issues_structure": ".assertions",
-        "assert_metrics_structure": ".assertions",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
