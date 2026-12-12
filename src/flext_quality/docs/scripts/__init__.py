@@ -18,17 +18,21 @@ if TYPE_CHECKING:
     from flext_quality.docs.scripts.validate import FlextQualityDocumentationValidator
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityDocumentationAuditor": ".audit",
-    "FlextQualityDocumentationOptimizer": ".optimize",
-    "FlextQualityDocumentationReporter": ".report",
-    "FlextQualityDocumentationValidator": ".validate",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextQualityDocumentationAuditor",
     "FlextQualityDocumentationOptimizer",
     "FlextQualityDocumentationReporter",
     "FlextQualityDocumentationValidator",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextQualityDocumentationAuditor": ".audit",
+        "FlextQualityDocumentationOptimizer": ".optimize",
+        "FlextQualityDocumentationReporter": ".report",
+        "FlextQualityDocumentationValidator": ".validate",
+    },
+    public_exports=__all__,
+)

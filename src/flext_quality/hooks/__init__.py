@@ -16,10 +16,11 @@ if TYPE_CHECKING:
     from flext_quality.hooks.manager import FlextQualityHookManager
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityBaseHook": ".base",
-    "FlextQualityHookManager": ".manager",
-}
-__all__ = ("FlextQualityBaseHook", "FlextQualityHookManager")
+__all__: tuple[str, ...] = ("FlextQualityBaseHook", "FlextQualityHookManager")
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {"FlextQualityBaseHook": ".base", "FlextQualityHookManager": ".manager"},
+    public_exports=__all__,
+)

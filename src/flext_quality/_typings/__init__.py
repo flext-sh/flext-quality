@@ -15,9 +15,12 @@ if TYPE_CHECKING:
     from flext_quality._typings.quality import FlextQualityTypingsQuality
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityTypingsQuality": ".quality",
-}
-__all__ = ("FlextQualityTypingsQuality",)
+__all__: tuple[str, ...] = ("FlextQualityTypingsQuality",)
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {"FlextQualityTypingsQuality": ".quality"},
+    public_exports=__all__,
+    deferred_members=("FlextQualityTypingsQuality",),
+)

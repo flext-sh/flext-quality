@@ -17,15 +17,23 @@ if TYPE_CHECKING:
     from flext_quality._constants.values import FlextQualityConstantsValues
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityConstantsBase": ".base",
-    "FlextQualityConstantsEnums": ".enums",
-    "FlextQualityConstantsValues": ".values",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextQualityConstantsBase",
     "FlextQualityConstantsEnums",
     "FlextQualityConstantsValues",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextQualityConstantsBase": ".base",
+        "FlextQualityConstantsEnums": ".enums",
+        "FlextQualityConstantsValues": ".values",
+    },
+    public_exports=__all__,
+    deferred_members=(
+        "FlextQualityConstantsEnums",
+        "FlextQualityConstantsValues",
+    ),
+)

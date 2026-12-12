@@ -17,15 +17,19 @@ if TYPE_CHECKING:
     from flext_quality.rules.validators import FlextQualityValidators
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityRulesEngine": ".engine",
-    "FlextQualityRulesLoader": ".loader",
-    "FlextQualityValidators": ".validators",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextQualityRulesEngine",
     "FlextQualityRulesLoader",
     "FlextQualityValidators",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextQualityRulesEngine": ".engine",
+        "FlextQualityRulesLoader": ".loader",
+        "FlextQualityValidators": ".validators",
+    },
+    public_exports=__all__,
+)

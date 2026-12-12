@@ -27,8 +27,8 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextQualityVersion`, `FlextQualityConfig`, `FlextQualitySettings`,
-  `FlextQuality`, `FlextQualityServiceBase`, `FlextQualityCli` (+6 more)
+- Primary facades: `FlextQuality`, `FlextQualityCli`, `FlextQualityConfig`,
+  `FlextQualityConstants`, `FlextQualityModels`, `FlextQualityModelsConfig` (+6 more)
 - Generated module pages: `9`
 
 Back to [project docs](../index.md).

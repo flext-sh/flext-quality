@@ -17,11 +17,19 @@ if TYPE_CHECKING:
     from flext_quality.mcp.tools import FlextQualityMcpTools
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityMcpResources": ".resources",
-    "FlextQualityMcpServer": ".server",
-    "FlextQualityMcpTools": ".tools",
-}
-__all__ = ("FlextQualityMcpResources", "FlextQualityMcpServer", "FlextQualityMcpTools")
+__all__: tuple[str, ...] = (
+    "FlextQualityMcpResources",
+    "FlextQualityMcpServer",
+    "FlextQualityMcpTools",
+)
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextQualityMcpResources": ".resources",
+        "FlextQualityMcpServer": ".server",
+        "FlextQualityMcpTools": ".tools",
+    },
+    public_exports=__all__,
+)

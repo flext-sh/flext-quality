@@ -15,9 +15,11 @@ if TYPE_CHECKING:
     from flext_quality.docs.core.maintenance import FlextQualityConfigManager
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityConfigManager": ".maintenance",
-}
-__all__ = ("FlextQualityConfigManager",)
+__all__: tuple[str, ...] = ("FlextQualityConfigManager",)
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {"FlextQualityConfigManager": ".maintenance"},
+    public_exports=__all__,
+)

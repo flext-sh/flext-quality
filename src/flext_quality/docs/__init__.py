@@ -19,15 +19,19 @@ if TYPE_CHECKING:
     )
 
 
-_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextQualityDocumentationDashboard": ".dashboard",
-    "FlextQualityDocumentationNotifier": ".notifications",
-    "FlextQualityScheduledMaintenance": ".scheduled_maintenance",
-}
-__all__ = (
+__all__: tuple[str, ...] = (
     "FlextQualityDocumentationDashboard",
     "FlextQualityDocumentationNotifier",
     "FlextQualityScheduledMaintenance",
 )
 
-install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
+install_lazy_exports(
+    __name__,
+    globals(),
+    {
+        "FlextQualityDocumentationDashboard": ".dashboard",
+        "FlextQualityDocumentationNotifier": ".notifications",
+        "FlextQualityScheduledMaintenance": ".scheduled_maintenance",
+    },
+    public_exports=__all__,
+)
