@@ -16,14 +16,10 @@ if TYPE_CHECKING:
     from flext_quality.docs.tools.style_validator import FlextQualityStyleValidator
 
 
-__all__: tuple[str, ...] = ("FlextQualityLinkChecker", "FlextQualityStyleValidator")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextQualityLinkChecker": ".link_checker",
+    "FlextQualityStyleValidator": ".style_validator",
+}
+__all__ = ("FlextQualityLinkChecker", "FlextQualityStyleValidator")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextQualityLinkChecker": ".link_checker",
-        "FlextQualityStyleValidator": ".style_validator",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

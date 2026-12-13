@@ -22,21 +22,17 @@ if TYPE_CHECKING:
     from flext_quality.integrations.mcp_client import FlextQualityMcpClient
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextQualityClaudeContextClient": ".claude_context",
+    "FlextQualityClaudeMemClient": ".claude_mem",
+    "FlextQualityCodeExecutionBridge": ".code_execution",
+    "FlextQualityMcpClient": ".mcp_client",
+}
+__all__ = (
     "FlextQualityClaudeContextClient",
     "FlextQualityClaudeMemClient",
     "FlextQualityCodeExecutionBridge",
     "FlextQualityMcpClient",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextQualityClaudeContextClient": ".claude_context",
-        "FlextQualityClaudeMemClient": ".claude_mem",
-        "FlextQualityCodeExecutionBridge": ".code_execution",
-        "FlextQualityMcpClient": ".mcp_client",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
