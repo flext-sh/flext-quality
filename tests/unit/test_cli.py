@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 from flext_quality import FlextQualityCli, main
 from tests import c, tm
 
@@ -131,7 +133,9 @@ class TestsFlextQualityCli:
         tm.that(main(["validate", "--target-path", str(tmp_path)]), eq=0)
 
     @staticmethod
-    @c.Tests.MARK.parametrize("bad_args", [["unknown"], ["not-a-command"], ["xyz"]])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "bad_args", [["unknown"], ["not-a-command"], ["xyz"]]
+    )
     def test_main_unknown_command_exits_with_usage_code(bad_args: list[str]) -> None:
         """An unknown command exits with the CLI usage-error code."""
         tm.that(main(bad_args), eq=c.Cli.EXIT_CODE_USAGE)
