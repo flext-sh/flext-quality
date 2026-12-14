@@ -9,6 +9,8 @@ from __future__ import annotations
 from collections.abc import MutableSequence, Sequence
 from pathlib import Path
 
+import flext_infra
+
 from flext_quality import c, p, r, t, u
 from flext_quality.rules import FlextQualityRulesLoader
 
@@ -171,9 +173,7 @@ class FlextQualityRulesEngine:
         """
         if path.is_file():
             return r[Sequence[Path]].ok([path] if path.suffix == ".py" else [])
-        return r[Sequence[Path]].ok(
-            list(u.Cli.files_matching(path, includes=["*.py"]).value),
-        )
+        return flext_infra.u.Infra.git_files_matching(path, includes=("*.py",))
 
     @staticmethod
     def _rule_type_to_severity(rule_type: c.Quality.RuleType) -> str:
