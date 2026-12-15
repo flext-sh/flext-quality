@@ -12,8 +12,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 from flext_quality.integrations import FlextQualityCodeExecutionBridge
-from tests import c, tm
+from tests import tm
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,7 +25,9 @@ class TestsFlextQualityCodeExecutionBridge:
     """Contract tests for the code execution command-building bridge."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize("target_name", ("quality target", "quality target.py"))
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "target_name", ("quality target", "quality target.py")
+    )
     def test_build_typecheck_command_preserves_pyrefly_json_contract(
         tmp_path: Path,
         target_name: str,
@@ -129,7 +133,9 @@ class TestsFlextQualityCodeExecutionBridge:
         tm.that(result.error or "", has="Unknown runtime")
 
     @staticmethod
-    @c.Tests.MARK.parametrize("runtime", ("python", "typescript", "ruff", "pyrefly"))
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "runtime", ("python", "typescript", "ruff", "pyrefly")
+    )
     def test_create_execution_request_succeeds_for_known_runtime(
         tmp_path: Path,
         runtime: str,

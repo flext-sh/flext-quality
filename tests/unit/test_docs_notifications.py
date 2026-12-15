@@ -15,8 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 from flext_quality.docs import FlextQualityDocumentationNotifier
-from tests import c, config, tm, u
+from tests import config, tm
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -28,7 +30,7 @@ class TestsFlextQualityDocumentationNotifier:
     """Contract tests for the documentation notification system."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize("password", [None, ""])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize("password", [None, ""])
     def test_email_requires_password_before_delivery(
         tmp_path: Path,
         password: str | None,
@@ -41,7 +43,9 @@ class TestsFlextQualityDocumentationNotifier:
             encoding="utf-8",
         )
         notifier = FlextQualityDocumentationNotifier(str(config_path))
-        with u.Tests.raises(ValueError, match="non-empty SMTP password"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            ValueError, match="non-empty SMTP password"
+        ):
             notifier.send_notification("title", "message")
 
     @staticmethod
@@ -55,7 +59,9 @@ class TestsFlextQualityDocumentationNotifier:
     @staticmethod
     def test_missing_override_file_fails_loud(tmp_path: Path) -> None:
         """A declared override file that does not exist fails at construction."""
-        with u.Tests.raises(RuntimeError, match="YAML file not found"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            RuntimeError, match="YAML file not found"
+        ):
             FlextQualityDocumentationNotifier(str(tmp_path / "absent.yaml"))
 
     @staticmethod
@@ -301,7 +307,9 @@ class TestsFlextQualityDocumentationNotifierDelivery:
             encoding="utf-8",
         )
         notifier = FlextQualityDocumentationNotifier(str(config_path))
-        with u.Tests.raises(ValueError, match="webhook target is not allowlisted"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            ValueError, match="webhook target is not allowlisted"
+        ):
             notifier.send_notification("title", "message")
         tm.that(notifier.results.notifications_sent, eq=0)
 

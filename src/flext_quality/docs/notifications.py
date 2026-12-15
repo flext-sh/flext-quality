@@ -23,7 +23,8 @@ from urllib.parse import urlparse
 import requests
 from flext_cli import cli
 
-from flext_quality import c, config, m, p, r, s, t, u
+import flext_quality
+from flext_quality import c, m, p, r, s, t, u
 
 
 class FlextQualityDocumentationNotifier:
@@ -68,7 +69,7 @@ class FlextQualityDocumentationNotifier:
                 ``config.Quality.notifications``; when given it must exist.
 
         """
-        policy = config.Quality.notifications
+        policy = flext_quality.config.Quality.notifications
         if config_path is not None:
             overrides = u.Cli.yaml_load_mapping(Path(config_path))
             merged = u.merge_mappings(

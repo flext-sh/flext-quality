@@ -10,12 +10,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_cli import FlextCliConfig
 from pydantic import Field
 
-from flext_quality.config_models import FlextQualityModelsConfig
+from flext_quality import FlextQualityModelsConfig
 
 
 class FlextQualityConfig(FlextCliConfig):
@@ -35,7 +35,23 @@ class FlextQualityConfig(FlextCliConfig):
     ]
 
 
-config: FlextQualityConfig = FlextQualityConfig.fetch_global()
-"""Pre-instantiated frozen config singleton — ``from flext_quality import config``."""
+if TYPE_CHECKING:
+    config: FlextQualityConfig
+
+
+def __getattr__(name: str) -> FlextQualityConfig:
+    """Resolve the config singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "config":
+        return FlextQualityConfig.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextQualityConfig", "config"]

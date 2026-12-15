@@ -17,6 +17,8 @@ import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 
+import flext_infra
+
 from flext_quality import FlextQuality, FlextQualitySettings
 from tests import c, m, p, quality, t, tm, u
 
@@ -24,9 +26,11 @@ from tests import c, m, p, quality, t, tm, u
 class TestsFlextQualityApi:
     """Behavioral contract for the FlextQuality facade."""
 
-    pytestmark = c.Tests.MARK.usefixtures("_restore_settings")
+    pytestmark = flext_infra.FlextInfraTestRunner.nodes.mark.usefixtures(
+        "_restore_settings"
+    )
 
-    @u.Tests.fixture
+    @flext_infra.FlextInfraTestRunner.nodes.fixture
     @staticmethod
     def _restore_settings() -> Iterator[None]:
         """Snapshot and restore shared settings mutated by behavioral tests."""
@@ -98,7 +102,9 @@ class TestsFlextQualityApi:
         an invalid threshold pair must raise ValidationError on the public
         settings model instead of passing through ``validate_configuration``.
         """
-        with u.Tests.raises(m.ValidationError, match="max_function_length"):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            m.ValidationError, match="max_function_length"
+        ):
             FlextQualitySettings.model_validate({
                 "Quality": {"max_function_length": 500, "max_class_length": 100},
             })
@@ -179,7 +185,7 @@ class TestsFlextQualityApiHooks:
     # -- hook output formatting ------------------------------------------
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
         ("continue_exec", "expected"),
         [(True, '"continue":true'), (False, '"continue":false')],
     )
