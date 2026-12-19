@@ -242,7 +242,7 @@ the old ADR entry does not select a second checker.
 - **Python 3.13+**: Exclusive support for latest Python features
 - **FLEXT Ecosystem**: Native integration with FLEXT foundation libraries
 - **External Tools**: Ruff and Pyrefly use the required native Make gates.
-  The earlier optional-tool proposal (ruff, mypy, bandit) with graceful degradation
+  The earlier optional-tool proposal (ruff, bandit) with graceful degradation
   remains part of the dated architecture snapshot.
 - **Enterprise Focus**: Designed for large-scale enterprise Python projects
 

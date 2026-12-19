@@ -79,12 +79,13 @@ explicit user, repository, and orchestrator instructions.
 
 ## Build & Test
 
-_Add your build and test commands here_
+Run work through the root Make verbs only:
 
 ```bash
-# Example:
-# npm install
-# npm test
+make setup   # install the locked environment
+make check   # converge generation, repair and formatting, then verify
+make lints   # fast Ruff and Pyrefly checks between edits
+make tests   # incremental Testmon selection
 ```
 
 ## Architecture Overview
