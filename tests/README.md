@@ -162,7 +162,7 @@ Complete user journey testing with full system integration:
 
 ```bash
 # Run all tests with coverage (thresholds configured in pyproject.toml)
-make test
+make tests
 
 # Run with detailed output
 pytest -v --cov --cov-report=html --cov-report=term-missing
@@ -172,11 +172,11 @@ pytest -v --cov --cov-report=html --cov-report=term-missing
 
 ```bash
 # Unit tests only
-make test-unit
+make tests TESTS=tests/unit
 pytest tests/unit/ -v
 
 # Integration tests only
-make test-integration
+make tests TESTS=tests/integration
 pytest tests/integration/ -v
 
 # End-to-end tests only
@@ -361,9 +361,9 @@ def test_memory_usage_within_limits():
 # GitHub Actions example
 - name: Run Test Suite
   run: |
-    make test
-    make test-integration
-    make test-e2e
+    make tests
+    make tests TESTS=tests/integration
+    make tests TESTS=tests/e2e
 
 - name: Upload Coverage Reports
   uses: codecov/codecov-action@v3

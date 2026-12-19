@@ -242,7 +242,7 @@ pip install flext-quality
 # Or install from source
 git clone https://github.com/flext-sh/flext-quality
 cd flext-quality
-make install
+make setup
 ```
 
 ### Execute Examples
