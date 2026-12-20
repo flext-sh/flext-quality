@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import TYPE_CHECKING, override
+from typing import override
 
 from flext_quality import (
     FlextQualityServiceBase,
@@ -170,8 +170,8 @@ class FlextQuality(FlextQualityServiceBase[t.JsonMapping]):
         return r[bool].ok(value=True)
 
 
-if TYPE_CHECKING:
-    quality: FlextQuality
+quality: FlextQuality
+"""The process-wide quality facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextQuality:
