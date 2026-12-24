@@ -11,12 +11,13 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_quality.integrations import (
+from tests import (
     FlextQualityClaudeContextClient,
     FlextQualityClaudeMemClient,
     FlextQualityMcpClient,
+    c,
+    tm,
 )
-from tests import c, tm
 
 
 class TestsFlextQualityIntegrations:

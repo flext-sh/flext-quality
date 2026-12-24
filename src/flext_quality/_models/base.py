@@ -10,7 +10,7 @@ from collections.abc import Sequence
 
 from flext_web import FlextWebModels as _WebModels, t
 
-from flext_quality.config_models import FlextQualityModelsConfig
+from flext_quality import FlextQualityModelsConfig
 
 
 class FlextQualityModelsBase(FlextQualityModelsConfig):

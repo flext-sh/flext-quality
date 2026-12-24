@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsSettings
 
-from flext_quality import FlextQualitySettings
+from tests import FlextQualitySettings
 
 
 class TestsFlextQualitySettings(FlextQualitySettings, FlextTestsSettings):

@@ -12,8 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from flext_quality.docs.core import FlextQualityConfigManager
-from tests import t, tm, u
+from tests import FlextQualityConfigManager, t, tm, u
 
 _MIN_EXPECTED_MISSING_FILE_ISSUES = 3
 
