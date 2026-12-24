@@ -20,11 +20,10 @@ from pathlib import Path
 from typing import Annotated, Final, override
 from urllib.parse import urlparse
 
-import requests
+from flext_api import FlextApi, settings as api_settings
 from flext_cli import cli
 
-import flext_quality
-from flext_quality import c, m, p, r, s, t, u
+from flext_quality import c, config, m, p, r, s, t, u
 
 
 class FlextQualityDocumentationNotifier:
@@ -53,7 +52,7 @@ class FlextQualityDocumentationNotifier:
             not in FlextQualityDocumentationNotifier._WEBHOOK_SECURE_SCHEMES
             or host not in allowed_hosts
         ):
-            msg = f"webhook target is not allowlisted: {url}"
+            msg = f"webhook target is not allowlisted: {host or 'no host'}"
             raise ValueError(msg)
         for *_, sockaddr in socket.getaddrinfo(host, 443):
             address = ipaddress.ip_address(sockaddr[0])
@@ -69,7 +68,7 @@ class FlextQualityDocumentationNotifier:
                 ``config.Quality.notifications``; when given it must exist.
 
         """
-        policy = flext_quality.config.Quality.notifications
+        policy = config.Quality.notifications
         if config_path is not None:
             overrides = u.Cli.yaml_load_mapping(Path(config_path))
             merged = u.merge_mappings(
@@ -262,18 +261,16 @@ Please review recent changes and address any identified issues.
 
         # Slack notification
         if self.config.channels.slack.enabled:
-            try:
-                self._send_slack_notification(title, message, priority)
-            except (requests.RequestException, ConnectionError, OSError) as e:
-                self.results.errors.append(f"Slack notification failed: {e}")
+            sent = self._send_slack_notification(title, message, priority)
+            if sent.failure:
+                self.results.errors.append(f"Slack notification failed: {sent.error}")
                 success = False
 
         # Webhook notification
         if self.config.channels.webhook.enabled:
-            try:
-                self._send_webhook_notification(title, message, priority)
-            except (requests.RequestException, ConnectionError, OSError) as e:
-                self.results.errors.append(f"Webhook notification failed: {e}")
+            sent = self._send_webhook_notification(title, message, priority)
+            if sent.failure:
+                self.results.errors.append(f"Webhook notification failed: {sent.error}")
                 success = False
 
         if success:
@@ -330,8 +327,47 @@ Timestamp: {u.now().isoformat()}
         )
         server.quit()
 
-    def _send_slack_notification(self, title: str, message: str, priority: str) -> None:
-        """Send notification to Slack."""
+    @staticmethod
+    def _post_json(
+        url: str,
+        payload: t.JsonDict,
+        headers: t.StrMapping,
+        timeout: float,
+    ) -> p.Result[bool]:
+        """Deliver one JSON payload; anything but a 2xx answer is a failure.
+
+        A redirect is not followed, so the payload never leaves the declared target.
+
+        Returns:
+            The resulting ``p.Result[bool]``.
+
+        """
+        return (
+            FlextApi(runtime_settings=api_settings.clone(Api={"base_url": ""}))
+            .post(
+                url,
+                data=payload,
+                headers={**headers, "Content-Type": "application/json"},
+                request_kwargs={"timeout": timeout},
+            )
+            .flat_map(
+                lambda response: (
+                    r[bool].ok(value=True)
+                    if response.success
+                    else r[bool].fail(f"HTTP {response.status_code}")
+                )
+            )
+        )
+
+    def _send_slack_notification(
+        self, title: str, message: str, priority: str
+    ) -> p.Result[bool]:
+        """Send notification to Slack.
+
+        Returns:
+            The resulting ``p.Result[bool]``.
+
+        """
         slack_config = self.config.slack
 
         color = {
@@ -340,7 +376,7 @@ Timestamp: {u.now().isoformat()}
             c.Quality.NotificationPriority.INFO.value: "good",
         }.get(priority, "good")
 
-        payload = {
+        payload: t.JsonDict = {
             "channel": slack_config.channel,
             "username": slack_config.username,
             "attachments": [
@@ -354,28 +390,29 @@ Timestamp: {u.now().isoformat()}
             ],
         }
 
-        FlextQualityDocumentationNotifier._validate_outbound_webhook(
-            slack_config.webhook_url,
-            FlextQualityDocumentationNotifier._SLACK_WEBHOOK_HOSTS,
-        )
-        response = requests.post(
-            slack_config.webhook_url,
-            json=payload,
-            timeout=10,
-            allow_redirects=False,
-        )
-        response.raise_for_status()
+        try:
+            self._validate_outbound_webhook(
+                slack_config.webhook_url, self._SLACK_WEBHOOK_HOSTS
+            )
+        except OSError as exc:
+            return r[bool].fail(f"cannot resolve the webhook host: {exc}")
+        return self._post_json(slack_config.webhook_url, payload, {}, 10)
 
     def _send_webhook_notification(
         self,
         title: str,
         message: str,
         priority: str,
-    ) -> None:
-        """Send notification via webhook."""
+    ) -> p.Result[bool]:
+        """Send notification via webhook.
+
+        Returns:
+            The resulting ``p.Result[bool]``.
+
+        """
         webhook_config = self.config.webhook
 
-        payload = {
+        payload: t.JsonDict = {
             "title": title,
             "message": message,
             "priority": priority,
@@ -383,21 +420,9 @@ Timestamp: {u.now().isoformat()}
             "source": "FLEXT Quality Documentation System",
         }
 
-        headers_val = webhook_config.headers
-        headers: t.MutableStrMapping = (
-            dict(headers_val) if isinstance(headers_val, dict) else {}
+        return self._post_json(
+            webhook_config.url, payload, webhook_config.headers, webhook_config.timeout
         )
-        headers["Content-Type"] = "application/json"
-
-        timeout = webhook_config.timeout
-
-        response = requests.post(
-            webhook_config.url,
-            json=payload,
-            headers=headers,
-            timeout=timeout,
-        )
-        response.raise_for_status()
 
     @staticmethod
     def _relaxed_mapping(value: t.JsonValue) -> t.JsonMapping:

@@ -14,12 +14,13 @@ from __future__ import annotations
 import shutil
 from typing import TYPE_CHECKING
 
-from flext_quality.mcp import (
+from tests import (
     FlextQualityMcpResources,
     FlextQualityMcpServer,
     FlextQualityMcpTools,
+    c,
+    tm,
 )
-from tests import c, tm
 
 if TYPE_CHECKING:
     from pathlib import Path
