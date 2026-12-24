@@ -7,14 +7,40 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_quality._models import FlextQualityModelsBase, FlextQualityModelsPart02
+from flext_web import FlextWebModels
 
-
-class FlextQualityModels(
+from flext_quality._models import (
+    FlextQualityModelsArguments,
+    FlextQualityModelsAudit,
     FlextQualityModelsBase,
-    FlextQualityModelsPart02,
-):
+    FlextQualityModelsContent,
+    FlextQualityModelsExecution,
+    FlextQualityModelsLinks,
+    FlextQualityModelsMaintenance,
+    FlextQualityModelsNotification,
+    FlextQualityModelsOptimization,
+    FlextQualityModelsStyle,
+    FlextQualityModelsValidation,
+)
+
+
+class FlextQualityModels(FlextWebModels):
     """Namespace for flext-quality models."""
+
+    class Quality(
+        FlextQualityModelsArguments,
+        FlextQualityModelsAudit,
+        FlextQualityModelsBase,
+        FlextQualityModelsContent,
+        FlextQualityModelsExecution,
+        FlextQualityModelsLinks,
+        FlextQualityModelsMaintenance,
+        FlextQualityModelsNotification,
+        FlextQualityModelsOptimization,
+        FlextQualityModelsStyle,
+        FlextQualityModelsValidation,
+    ):
+        """Quality-specific models namespace."""
 
 
 m = FlextQualityModels
