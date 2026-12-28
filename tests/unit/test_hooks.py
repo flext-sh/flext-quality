@@ -12,10 +12,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import ClassVar, override
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_quality.hooks import FlextQualityBaseHook, FlextQualityHookManager
-from tests import c, p, r, t, tm
+from tests import FlextQualityBaseHook, FlextQualityHookManager, c, p, r, t, tm
 
 
 class TestsFlextQualityBaseHook:
@@ -28,7 +27,7 @@ class TestsFlextQualityBaseHook:
         class _BareHook(FlextQualityBaseHook):
             event: ClassVar[c.Quality.HookEvent] = c.Quality.HookEvent.STOP
 
-        with flext_infra.FlextInfraTestRunner.nodes.raises(NotImplementedError):
+        with FlextInfraTestRunner.nodes.raises(NotImplementedError):
             _BareHook().execute({})
 
     @staticmethod

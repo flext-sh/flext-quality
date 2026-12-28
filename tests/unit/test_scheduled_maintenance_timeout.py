@@ -6,8 +6,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_quality.docs import FlextQualityScheduledMaintenance
-from tests import m, tm
+from tests import FlextQualityScheduledMaintenance, m, tm
 
 
 class TestsFlextQualityScheduledMaintenanceTimeout:

@@ -10,7 +10,7 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, ClassVar, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
-    from flext_core._protocols import FlextProtocolsResult
+    from flext_core import FlextProtocols
 
     from flext_quality import c, t
 
@@ -53,7 +53,7 @@ class FlextQualityProtocolsQuality:
             self,
             content: str,
             file_path: t.Cli.TextPath | None = None,
-        ) -> FlextProtocolsResult.Result[Sequence[t.JsonMapping]]:
+        ) -> FlextProtocols.Result[Sequence[t.JsonMapping]]:
             """Validate content and return violations.
 
             Args:
@@ -73,7 +73,7 @@ class FlextQualityProtocolsQuality:
         def execute(
             self,
             input_data: t.JsonMapping,
-        ) -> FlextProtocolsResult.Result[t.JsonMapping]:
+        ) -> FlextProtocols.Result[t.JsonMapping]:
             """Execute the hook logic.
 
             Args:
@@ -129,7 +129,7 @@ class FlextQualityProtocolsQuality:
         def execute(
             self,
             input_data: t.JsonMapping,
-        ) -> FlextProtocolsResult.Result[t.JsonMapping]:
+        ) -> FlextProtocols.Result[t.JsonMapping]:
             """Execute the hook logic.
 
             Args:
@@ -157,7 +157,7 @@ class FlextQualityProtocolsQuality:
             self,
             settings: t.JsonMapping,
             context: t.JsonMapping,
-        ) -> FlextProtocolsResult.Result[t.Quality.RuleResult]:
+        ) -> FlextProtocols.Result[t.Quality.RuleResult]:
             """Validate according to the rule type.
 
             Args:
@@ -171,15 +171,15 @@ class FlextQualityProtocolsQuality:
     class FlextQualityProtocolsIntegrationClient(Protocol):
         """Protocol for external integrations."""
 
-        def connect(self) -> FlextProtocolsResult.Result[bool]:
+        def connect(self) -> FlextProtocols.Result[bool]:
             """Connect to external service."""
             ...
 
-        def disconnect(self) -> FlextProtocolsResult.Result[bool]:
+        def disconnect(self) -> FlextProtocols.Result[bool]:
             """Disconnect from external service."""
             ...
 
-        def health_check(self) -> FlextProtocolsResult.Result[Mapping[str, str]]:
+        def health_check(self) -> FlextProtocols.Result[Mapping[str, str]]:
             """Check integration health."""
             ...
 
@@ -193,7 +193,7 @@ class FlextQualityProtocolsQuality:
         def execute(
             self,
             params: t.JsonMapping,
-        ) -> FlextProtocolsResult.Result[t.JsonMapping]:
+        ) -> FlextProtocols.Result[t.JsonMapping]:
             """Execute the MCP tool.
 
             Args:

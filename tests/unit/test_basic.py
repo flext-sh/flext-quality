@@ -7,10 +7,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_quality import FlextQuality, FlextQualityConfig, config
-from tests import c, quality, tm
+from tests import FlextQuality, FlextQualityConfig, c, config, quality, tm
 
 
 class TestsFlextQualityBasic:
@@ -34,7 +33,7 @@ class TestsFlextQualityBasic:
         tm.that(result.value, is_=dict)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "key", ["name", "version", "settings", "hooks_registered"]
     )
     def test_execute_status_exposes_public_keys(key: str) -> None:

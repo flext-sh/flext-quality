@@ -11,8 +11,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from flext_quality import FlextQualitySettings
-from tests import u
+from tests import FlextQualitySettings, u
 
 if TYPE_CHECKING:
     from collections.abc import Generator

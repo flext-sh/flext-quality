@@ -8,10 +8,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_quality import FlextQualityCli, main
-from tests import c, tm
+from tests import FlextQualityCli, c, main, tm
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -133,7 +132,7 @@ class TestsFlextQualityCli:
         tm.that(main(["validate", "--target-path", str(tmp_path)]), eq=0)
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "bad_args", [["unknown"], ["not-a-command"], ["xyz"]]
     )
     def test_main_unknown_command_exits_with_usage_code(bad_args: list[str]) -> None:

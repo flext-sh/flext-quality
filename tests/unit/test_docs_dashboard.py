@@ -12,8 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from flext_quality.docs import FlextQualityDocumentationDashboard
-from tests import tm, u
+from tests import FlextQualityDocumentationDashboard, tm, u
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -10,10 +10,18 @@ from __future__ import annotations
 from flext_web import FlextWebProtocols
 
 from flext_quality._protocols import (
+    FlextQualityProtocolsArguments,
+    FlextQualityProtocolsAudit,
     FlextQualityProtocolsBase,
-    FlextQualityProtocolsFlextqualitymodelsPart01,
-    FlextQualityProtocolsFlextqualitymodelsPart02,
+    FlextQualityProtocolsContent,
+    FlextQualityProtocolsExecution,
+    FlextQualityProtocolsLinks,
+    FlextQualityProtocolsMaintenance,
+    FlextQualityProtocolsNotification,
+    FlextQualityProtocolsOptimization,
     FlextQualityProtocolsQuality,
+    FlextQualityProtocolsStyle,
+    FlextQualityProtocolsValidation,
 )
 
 
@@ -24,9 +32,17 @@ class FlextQualityProtocols(
 
     class Quality(
         FlextQualityProtocolsBase,
-        FlextQualityProtocolsFlextqualitymodelsPart01,
-        FlextQualityProtocolsFlextqualitymodelsPart02,
         FlextQualityProtocolsQuality,
+        FlextQualityProtocolsArguments,
+        FlextQualityProtocolsAudit,
+        FlextQualityProtocolsContent,
+        FlextQualityProtocolsExecution,
+        FlextQualityProtocolsLinks,
+        FlextQualityProtocolsMaintenance,
+        FlextQualityProtocolsNotification,
+        FlextQualityProtocolsOptimization,
+        FlextQualityProtocolsStyle,
+        FlextQualityProtocolsValidation,
     ):
         """Quality-specific protocols namespace."""
 

@@ -11,12 +11,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from flext_quality.rules import (
+from tests import (
     FlextQualityRulesEngine,
     FlextQualityRulesLoader,
     FlextQualityValidators,
+    tm,
 )
-from tests import tm
 
 if TYPE_CHECKING:
     from pathlib import Path
